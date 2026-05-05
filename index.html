@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 與軟體美股題材地圖</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">US Equity Theme Map</p>
+        <h1>AI 與軟體美股題材地圖</h1>
+      </div>
+      <div class="asof">資料整理日：2026-05-05</div>
+    </header>
+
+    <main>
+      <section class="control-strip" aria-label="篩選工具">
+        <label class="search-box">
+          <span>搜尋</span>
+          <input id="searchInput" type="search" placeholder="輸入股票代號、公司或主線" autocomplete="off" />
+        </label>
+        <div class="segments" role="tablist" aria-label="題材分類">
+          <button class="segment active" type="button" data-filter="all">全部</button>
+          <button class="segment" type="button" data-filter="core">AI 軟體</button>
+          <button class="segment" type="button" data-filter="compute">算力</button>
+          <button class="segment" type="button" data-filter="infrastructure">資料中心</button>
+          <button class="segment" type="button" data-filter="power">電力</button>
+          <button class="segment" type="button" data-filter="water">水與冷卻</button>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="map-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Cause Chain</p>
+              <h2>從 AI 擴散到延伸產業</h2>
+            </div>
+            <button id="resetView" class="ghost-button" type="button">重設</button>
+          </div>
+
+          <div class="flow-map" aria-label="AI 投資因果鏈">
+            <button class="flow-node active" type="button" data-chain="software">
+              <span class="node-kicker">01</span>
+              <strong>AI 進企業</strong>
+              <small>雲端、Agent、資料平台、資安</small>
+            </button>
+            <span class="connector"></span>
+            <button class="flow-node" type="button" data-chain="compute">
+              <span class="node-kicker">02</span>
+              <strong>算力需求暴增</strong>
+              <small>GPU、ASIC、網路、記憶體</small>
+            </button>
+            <span class="connector"></span>
+            <button class="flow-node" type="button" data-chain="datacenter">
+              <span class="node-kicker">03</span>
+              <strong>資料中心擴建</strong>
+              <small>機房、電源設備、散熱工程</small>
+            </button>
+            <span class="connector"></span>
+            <button class="flow-node" type="button" data-chain="power">
+              <span class="node-kicker">04</span>
+              <strong>瓶頸轉向電力</strong>
+              <small>核電、天然氣、電網、變壓器</small>
+            </button>
+            <span class="connector"></span>
+            <button class="flow-node" type="button" data-chain="cooling">
+              <span class="node-kicker">05</span>
+              <strong>熱與水成為成本</strong>
+              <small>液冷、水處理、智慧水務</small>
+            </button>
+          </div>
+
+          <div class="chain-detail" id="chainDetail"></div>
+        </article>
+
+        <aside class="thesis-panel">
+          <p class="eyebrow">Main Thesis</p>
+          <h2>AI 變熱門後，哪些周邊產業也會跟著忙起來？</h2>
+          <p>
+            AI 普及不是只讓模型公司受惠。更大的外溢效應在於：企業導入 AI 之後，需要更多資料、更高算力、
+            更大的資料中心，最後把壓力推到電力、散熱、水資源與電網工程。
+          </p>
+          <div class="metric-row">
+            <div>
+              <strong>945 TWh</strong>
+              <span>IEA 估 2030 全球資料中心用電約當規模</span>
+            </div>
+            <div>
+              <strong>+165%</strong>
+              <span>Goldman Sachs 估資料中心電力需求到 2030 最高增幅</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="list-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Watchlist</p>
+            <h2>美股標的清單</h2>
+          </div>
+          <div class="count-pill"><span id="resultCount">0</span> 檔</div>
+        </div>
+        <div id="stockGrid" class="stock-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="strategy-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How To Read</p>
+            <h2>三種追蹤路線</h2>
+          </div>
+        </div>
+        <div class="strategy-grid">
+          <article>
+            <span class="strategy-tag">直接受惠</span>
+            <h3>AI 軟體與雲端平台</h3>
+            <p>看真實產品滲透率、企業續約、AI 附加收入與雲端成長是否同步擴大。</p>
+          </article>
+          <article>
+            <span class="strategy-tag">供給瓶頸</span>
+            <h3>晶片、網路、記憶體</h3>
+            <p>看 AI accelerator、ASIC、HBM、資料中心交換器是否有訂單能見度。</p>
+          </article>
+          <article>
+            <span class="strategy-tag">二階外溢</span>
+            <h3>電力、散熱、水與工程</h3>
+            <p>看資料中心併網速度、電力採購、液冷滲透與電網資本支出是否上修。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="source-section">
+        <div>
+          <p class="eyebrow">Notes</p>
+          <h2>使用提醒</h2>
+        </div>
+        <p>
+          這份頁面是題材研究與 watchlist，不是投資建議。AI 題材最需要避開三種風險：
+          只喊 AI 但營收占比低、資料中心投資循環過熱、估值已預先反映多年成長。
+        </p>
+        <details>
+          <summary>參考資料</summary>
+          <ul>
+            <li><a href="https://www.iea.org/news/ai-is-set-to-drive-surging-electricity-demand-from-data-centres-while-offering-the-potential-to-transform-how-the-energy-sector-works">IEA：AI and data centre electricity demand</a></li>
+            <li><a href="https://www.goldmansachs.com/insights/articles/AI-poised-to-drive-160-increase-in-power-demand">Goldman Sachs：AI and power demand</a></li>
+            <li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm">NVIDIA Form 10-K</a></li>
+            <li><a href="https://www.microsoft.com/investor/reports/ar25/index.html">Microsoft Annual Report 2025</a></li>
+            <li><a href="https://www.eaton.com/us/en-us/company/investor-relations/investor-toolkit/financial-reports/annual-report.html">Eaton Annual Report</a></li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
